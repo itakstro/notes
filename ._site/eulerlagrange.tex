@@ -1,0 +1,73 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+
+\title{Eq. de Euler}
+\author{Itamar Castro}
+\date{April 2026}
+
+\begin{document}
+
+\maketitle
+
+\section{Hora do Show}
+
+Para tal derivação, teremos de levar em consideração o príncipio de Hamilton, dita a existência de um esalar dinâmico, denominado de Ação, que nos permite analisar toda a evolução estacionária de um sistema físico, tal princípio nos diz que a evolução temporal do sistema entre dois instantes fixos, $\lambda_1$ e $\lambda_2$ , torna estacionária a ação funcional
+\begin{equation}
+    S[q_i] \equiv \int_{\lambda_1}^{\lambda_2} d\lambda \,\mathcal{F}(q_i(\lambda),\dot{q_i}(\lambda),\lambda)
+\end{equation}
+
+Onde a princípio $q_i$ é uma variavel (que em nossos exemplos será uma coordenada generalizada) que é parametrizada por $\lambda$, e $\dot{q_i} = \frac{dq_i}{d\lambda}$, também é facil ver de forma intuitíva que teremos um conjunto de $N$ ações (onde $N$ é o número de graus de liberdade do nosso sistema) independentes.
+
+Em um linguajar mais matemático, o princípio da ação estaçionária nos diz que a variação da ação é nula, isto é:
+
+\begin{equation}
+    \delta S = 0
+\end{equation}
+
+Uma vez que estamos trabalhando com funcionais e ações generalizadas, é lógico ver que consideremos uma família de trajetórias parametrizada por um parâmetro real $\varepsilon$:
+
+\begin{equation}
+    q_i(t) \rightarrow q_i(t) + \varepsilon\eta_i(t)
+\end{equation}
+Onde $\eta_i(t)$ é uma função arbitrária, que se anule nos pontos $\lambda_1$ e $\lambda_2$
+
+Analogamente:
+\begin{equation}
+    \dot{q_i}(t) \rightarrow \dot{q_i}(t) + \varepsilon\dot{\eta_i}(t)
+\end{equation}
+
+Podemos então definir a variação da nossa ação como:
+\begin{equation}
+    \delta S = \left. \frac{d}{d\varepsilon}S[q_i + \varepsilon \eta_i] \right|_{\varepsilon=0}
+\end{equation}
+
+Uma vez que assumimos $\varepsilon$ como um valor pequeno, podemos fazer a expansão de $\mathcal{F}(q_i + \varepsilon{\eta_i},\dot{q_i}+ \varepsilon\dot{\eta_i},\lambda)$ em primeira ordem, uma vez que as contribuições de $\mathcal{O}(\varepsilon^2)$ serão despresíveis.
+
+Ficamos então com:
+
+\begin{equation*}
+    \mathcal{F}(q_i + \varepsilon{\eta_i},\dot{q_i}+ \varepsilon\dot{\eta_i},\lambda) = \mathcal{F}(q_i ,\dot{q_i},\lambda) + \varepsilon \bigg[ \sum_{j=1}^N \frac{\partial \mathcal{F}}{\partial q_j}\eta_i + \sum_{j=1}^N \frac{\partial \mathcal{F}}{\partial \dot{q_j}}\dot{\eta_i} \bigg]
+\end{equation*}
+
+Aplicando na definição da variação da ação, temos que o termo não variaconal se anula, logo:
+
+
+\begin{equation}
+    \delta S = \int_{\lambda_1}^{\lambda_2}d\lambda \bigg[ \sum_{j=1}^N \frac{\partial \mathcal{F}}{\partial q_j}\eta_i + \sum_{j=1}^N \frac{\partial \mathcal{F}}{\partial \dot{q_j}}\dot{\eta_i} \bigg]
+\end{equation}
+
+Por integral por partes, note que o termo de fronteira é nulo pela condição de contorno imposta em $\eta_i$, ficamos com
+
+\begin{equation}
+    \delta S = \int_{\lambda_1}^{\lambda_2}d\lambda \bigg[ \sum_{j=1}^N \frac{\partial \mathcal{F}}{\partial q_j} - \sum_{j=1}^N \frac{d}{d\lambda}\frac{\partial \mathcal{F}}{\partial {q_j}} \bigg]{\eta_i} = 0
+\end{equation}
+
+Uma vez que $\eta_i$ é uma função qualquer, para a integral ser nula, o integrando também deve se anular para todo $j$, nos resultando na tão famosa equação de Euler-Lagrange:
+
+\begin{equation}
+      \frac{\partial \mathcal{F}}{\partial q_i} - \frac{d}{d\lambda}\frac{\partial \mathcal{F}}{\partial {q_i}} = 0
+\end{equation}
+
+
+
+\end{document}
