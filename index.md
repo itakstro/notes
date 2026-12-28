@@ -3,9 +3,7 @@ layout: default
 title: Notes
 ---
 
-# Notes
-
-## Files
+# Alguns textos
 
 {% assign tex_pages = site.data.tex_pages | sort: "title" %}
 {% for page in tex_pages %}
