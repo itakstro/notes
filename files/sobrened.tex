@@ -1,0 +1,117 @@
+\documentclass{article}
+\usepackage{graphicx} % Required for inserting images
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{natbib} 
+
+\title{Um breve ensaio sobre eletrodinâmica não linear}
+\author{Itamar Castro}
+\date{June 2026}
+
+\newcommand{\del}{\partial}
+
+\begin{document}
+
+\maketitle
+
+\section{Introdução}
+Sabemos muito bem que a Eletrodinâmica clássica é uma teoria dita linear, uma vez que a sua base teórica, provinda das equações de Maxwell são por si só um conjunto de EDP's lineares. Tal formalismo se torna bastante eficaz para casos usuais, uma vez que se torna munido de métodos matemáticos robustos e bem estudados ao longo dos anos e possui o poderoso princípio da sobreposição, que nos permite somar soluções de campos oriundos de fontes distintas. Porém, quando passamos a olhar o mundo físico a uma escala microscópica, nos deparamos com um problema:
+
+Como bem sabemos, o campo elétrico de uma carga pontual é dada na forma
+
+$$\vec{E} = \frac{q}{4\pi\varepsilon_0r^2}$$
+
+E a energia total do campo por:
+
+
+\begin{align*}    
+U = \int du = \int \frac{\varepsilon}{2}E^2 dV\\
+U = \frac{q^2}{8\pi\varepsilon_0}\int_0^\infty \frac{1}{r^2} dr
+\end{align*}
+
+Que naturalmente diverge na origem, porém, por outro lado, ao considerarmos um elétron em repouso, sabemos que, pela relação de dispersão da relatividade, $E = m_e c²$, que é um valor finito, gerando problemas, pois uma fonte de valor finito estaria gerando uma energia infinita. Sendo assim, recorremos a outras teorias para evitar tais problemas, como por exemplo, adotar um certo raio mínimo para a integral, por sua vez tratando o elétron como uma esfera com densidade uniforme, e as renormalizações da Teoria Quântica de Campos, porém nesse ensaio, trataremos tais irregularidades através da adoção de um modelo não linear da eletrodinâmica de Maxwell, que além de nos proporcionar certas soluções para esse problema, abre portas para efeitos mais interessantes como birrefringência e portas para aplicações no contexto da relatividade geral. Além de tratar consequências desses modelos no contexto das ondas eletromagnéticas.
+
+\section{Modelos generalizados}
+
+Se torna mais eficiente tratar as equações de Maxwell em um formalismo tensorial, com o 4-vetor, que em unidades naturais tem a forma $A^\mu = (\varphi, \vec{A})$, e o tensor de Maxwell $F_{\mu\nu} = \del_\mu A_\nu - \del_{\nu} A_\mu$, assim as equações de Maxwell no vácuo podem ser reduzidas pelas identidades de \cite{landau}:
+\begin{align}
+    \partial_\mu F^{\mu\nu} &= 0 \\
+    \del_\mu \tilde{F}^{\mu\nu} &= 0 \qquad \tilde{F}^{\mu\nu} = \frac12 \varepsilon_{\mu\nu\alpha\beta}F^{\alpha\beta} 
+\end{align}
+
+Cuja equações de movimento são regidas pela a ação usual:
+
+$$\mathcal{S} = -\frac14 \int d^4x F^{\mu\nu} 
+F_{\mu\nu} $$ \footnote{O uso da notação "$\mathcal{S}$" para a ação se torna necessário para não confundirmos com o invariante escalar}
+
+Porém, no contexto da eletodinâmica não linear (NED), tomaremos a generalização, definindo uma nova densidade de lagrangiana, que por sua vez não poderá depender das derivadas de $F^{\mu\nu}$ para evitar surgimentos de fantasmas em nosso modelo, se torna natural a escolha de uma lagrangeana na forma $$\mathcal{L} = \mathcal{L}(S,P)$$ 
+Onde $S$ e $P$ são respectivamente o scalar e pseudo-escalar associados ao tensor de Maxwell, definidos na forma:
+$$S = -\frac{1}{4} F_{\mu\nu} F^{\mu\nu} = \frac{1}{2} (\mathbf{E}^2 - \mathbf{B}^2),\qquad P = -\frac{1}{4} F_{\mu\nu} \tilde{F}^{\mu\nu} = \mathbf{E} \cdot \mathbf{B}.$$
+
+Embora pareca arbitrária, se torna uma boa escolha uma vez que são quantidades invariantes de Lorentz, que nitidamente respeitam as simetrias usuais da eletrodinâmica, como a invariância de calibre.
+
+Nestes estudos, escolhemos $\mathcal{L}$ como uma função analítica quando $S=P=0$ e que deve retomar a lagrangiana de Maxwell em um regime de campo fraco.
+
+Embora (SOROKIN \& DMITRI P., 2022) \cite{sorokin_introductory_2022} entrem em mais detalhes sobre as simetrias e consequências adicionais de adotar um modelo nesse estilo, devido a brevidade do texto seguirei a dotar um dos diversos modelos de NED, o ModMax, abordados no artigo, e analisarei uma de suas consequências mais interessantes, uma vez, que diferente de outros modelos de NED, ela apresenta como consequência, um fator de birrifrigencia natural, independente da intensidade do campo externo.
+\section{Birrifregencia natural da teoria ModMax}
+
+O modelo ModMax adota uma densidade de lagrangeana na forma
+\begin{align*}
+    \mathcal{L}_{ModMax} &= - \frac{\cosh{\gamma}}{4} F_{\mu\nu} F^{\mu\nu} + \frac{\sinh{\gamma}}{4} \sqrt{(F_{\mu\nu} F^{\mu\nu})^{2} + (\tilde{F}_{\mu\nu} F^{\mu\nu})^{2}} \\
+    &= \frac{\cosh \gamma}{2} \left( \mathbf{E}^2 - \mathbf{B}^2 \right) + \frac{\sinh \gamma}{2} \sqrt{ \left( \mathbf{E}^2 - \mathbf{B}^2 \right)^2 + 4 ( \mathbf{E} \cdot \mathbf{B} )^2} 
+\end{align*}
+
+Com $\gamma$ sendo um parâmetro de acoplamento adimensional não negativa, diferente da nossa imposição anterior, retorna as equações de Maxwell usuais quando $\gamma \rightarrow 0, \mathcal{L}_{ModMax} \rightarrow \mathcal{L}_{Maxwell}$
+
+Um dos aspectos de tal teoria é uma birrefringência quando uma onda eletromagnética é exposta a um campo de fundo uniforme e forte, tal fenômeno é caracterizado pela dupla refração da luz de modo que o feixe é dividido pela polarização em relação ao eixo ótico do meio, efeito esse muito bem visto em certos tipos de cristais como a Turmalina.
+
+Tomaremos o nosso tensor de maxwell na forma:
+
+$$F_{\mu\nu} = F^{\textbf{ext}}_{\mu\nu} + f_{\mu\nu}$$
+
+com $ |f_{\mu\nu}| \ll 1$   , podendo ser tratado como uma pertubação, simplificando os cálculos.
+
+De tal modo, não podemos levar em consideração que a frequência angular da onda independa do meio, uma vez que na eletrodinâmica usual isso é postulado posteriormente utilizando-se das equações de Maxwell, sendo assim, devemos considerar um caso mais amplo em que:
+
+$$
+\omega^2_\parallel = \frac{|\vec{k}|^2}{n^2_\parallel} \qquad \omega^2_\bot = \frac{|\vec{k}|^2}{n^2_\bot}
+$$
+
+com $n_\parallel$ e $n_\bot$ sendo os índices de refração em uma determinada direção, que por sua vez são calculados a partir das relações de dispersão da teoria, que no caso de ModMax tem a forma de \cite{sorokin_introductory_2022}:
+
+$$n_\bot = 1 \Rightarrow \omega^2_\bot = |\vec{k}|²$$
+
+
+$$n_\parallel = \frac{1}{\cos²{\varphi} + e^{-2\gamma}\sin²(\varphi)} \Rightarrow \omega^2_\parallel = |\vec{k}|²\cos²{\varphi} + e^{-2\gamma}\sin²(\varphi)$$
+
+
+Note que, para o caso perpendicular da frequência,  retorna o resultado usual, que pode ser interpretado como o raio de luz "varando" o campo de fundo sem ser afetado, enquanto a componte paralela tem uma equação tipo onda plana, que depende expplicitamente do angulo $\varphi$, que é o angulo que o campo faz com o feixe de luz, onde a magnitude de birrifregência, caracterizado pela diferença dos íncices de refração, se torna maximo quando $\varphi = \pi/2$, que faz $n_\parallel = e^\gamma$, isto é:
+
+$$\Delta n_{\text{ModMax}} =  e^\gamma  - 1\approx \gamma + \mathcal{O}(\gamma²)$$
+
+\bibliographystyle{plain}
+\bibliography{refs}
+
+\begin{thebibliography}{99}
+
+\bibitem{sorokin_introductory_2022}
+Sorokin, Dmitri P.
+\newblock Introductory Notes on Non-linear Electrodynamics and its Applications.
+\newblock \emph{Fortschritte der Physik}, 70(7--8):2200092, Aug. 2022.
+\newblock \texttt{doi:10.1002/prop.202200092} (arXiv:2112.12118 [hep-th]).
+
+\bibitem{bandos_non-linear_2020}
+Bandos, Igor; Lechner, Kurt; Sorokin, Dmitri; Townsend, Paul K.
+\newblock A non-linear duality-invariant conformal extension of Maxwell's equations.
+\newblock Nov. 2020.
+\newblock \texttt{doi:10.1103/PhysRevD.102.121703} (arXiv:2007.09092 [hep-th]).
+
+\bibitem{landau}
+Landau, L. D.; Lifshitz, E. M.
+\newblock \emph{The Classical Theory of Fields}.
+\newblock 4th ed. Butterworth-Heinemann, 1975.
+
+\end{thebibliography}
+
+\end{document}
+
