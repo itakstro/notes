@@ -1,3 +1,9 @@
 title: Kstro's Notes
 description: Notas avulsas, ensaios e problemas interessantes
-theme: minima
+remote_theme: tajacks/lightspeed
+
+plugins:
+  - jekyll-feed
+  - jekyll-paginate-v2
+  - jekyll-remote-theme
+  - jekyll-seo-tag
